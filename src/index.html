@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muse Multi Account Launcher</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Muse Multi Account Launcher</h1>
+    <p class="sub">Ek app, unlimited Muse accounts, har account apni alag window aur apni alag login.</p>
+  </div>
+  <div class="vpn-badge" id="vpn-badge">VPN: check kar rahe hain...</div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section class="card">
+      <h2>Account jodein / Add account</h2>
+      <p class="hint">Sirf naam likhein, jaise "Account 1" ya "Shop wala". Password yahan kabhi na likhein, login Muse ki window me hota hai.</p>
+      <label for="account-name">Account ka naam</label>
+      <input id="account-name" type="text" placeholder="jaise: Account 1" maxlength="60">
+      <button id="add-btn" class="primary">Add account</button>
+      <p class="error" id="add-error" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Accounts</h2>
+      <ul id="account-list" class="accounts"></ul>
+      <p id="no-accounts" class="hint">Abhi koi account nahi hai. Upar se pehla account jodein.</p>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <label for="cache-limit">Cache limit, har profile ke liye (MB)</label>
+      <input id="cache-limit" type="number" min="100" max="2000" step="50" value="500">
+      <p class="hint">Default 500 MB. Is se zyada ho jaye to us account ke samne warning aayegi. Cache saaf karne se wo account logout ho jayega.</p>
+      <button id="save-settings" class="secondary">Settings save karein</button>
+      <p class="hint" id="profiles-dir"></p>
+    </section>
+  </aside>
+
+  <section class="content">
+    <section class="card warn">
+      <h2>Pehlay VPN on karein</h2>
+      <p>1. WireGuard app kholein aur <strong>windows-laptop</strong> tunnel <strong>Active</strong> karein.<br>
+      2. Neeche IP check dabayein, IP <strong>3.25.170.197 Sydney</strong> dikhna chahiye.<br>
+      3. Us ke baad hi koi Muse account kholein, warna IP Pakistan wala hoga.</p>
+    </section>
+
+    <section class="card">
+      <h2>VPN status</h2>
+      <div id="vpn-info">Loading...</div>
+      <button id="ip-check-btn" class="primary">IP check karein (whatismyip)</button>
+    </section>
+
+    <section class="card">
+      <h2>Kaise use karein / How to use</h2>
+      <ol>
+        <li>Left se account jodein, phir <strong>Kholein</strong> dabayein.</li>
+        <li>Muse ki window me apne us account se login karein, sirf pehli dafa.</li>
+        <li>Window band kar dein, login usi profile me save rehta hai. Dobara kholne par login manga nahi jayega.</li>
+        <li>Doosra account kholne ke liye launcher se us ka <strong>Kholein</strong> dabayein, pehla wala logout nahi hoga.</li>
+        <li>Zyada accounts ek sath kholne se laptop slow ho sakta hai, sirf zaroori wale kholein.</li>
+        <li>Cache saaf karne se pehle yaad rakhein, us account se logout ho jayega aur dobara login karna parega.</li>
+      </ol>
+      <p class="hint">Ye app Muse ko copy nahi karti, sirf muse.ai ko alag alag profile wali window me kholti hai. Muse ka login hamesha Muse ki apni site par hota hai.</p>
+    </section>
+  </section>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
