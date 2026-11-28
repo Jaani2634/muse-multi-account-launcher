@@ -9,10 +9,24 @@
   var LIMIT_KEY = "muse_cache_limit_mb_v1";
   var DEFAULT_LIMIT_MB = 500;
 
-  var tauriInvoke = null;
-  if (window.__TAURI__ && window.__TAURI__.core && window.__TAURI__.core.invoke) {
-    tauriInvoke = window.__TAURI__.core.invoke;
+  // Tauri v2 plain JS: the bridge is window.__TAURI_INTERNALS__.invoke.
+  // window.__TAURI__.core.invoke only exists with the npm API package,
+  // which this plain HTML frontend does not use, so checking only that
+  // always returned null and every button failed with "Tauri bridge
+  // nahi mila". Check all known shapes, fresh on every call.
+  function getInvoke() {
+    if (window.__TAURI_INTERNALS__ && typeof window.__TAURI_INTERNALS__.invoke === "function") {
+      return window.__TAURI_INTERNALS__.invoke.bind(window.__TAURI_INTERNALS__);
+    }
+    if (window.__TAURI__ && window.__TAURI__.core && typeof window.__TAURI__.core.invoke === "function") {
+      return window.__TAURI__.core.invoke.bind(window.__TAURI__.core);
+    }
+    if (window.__TAURI__ && typeof window.__TAURI__.invoke === "function") {
+      return window.__TAURI__.invoke.bind(window.__TAURI__);
+    }
+    return null;
   }
+  var tauriInvoke = getInvoke();
 
   function $(id) { return document.getElementById(id); }
 
@@ -117,6 +131,7 @@
   }
 
   async function openAccount(acc) {
+    tauriInvoke = getInvoke();
     if (!tauriInvoke) {
       window.alert("Tauri bridge nahi mila. App ko cargo tauri dev ya build se chalayein.");
       return;
@@ -174,6 +189,7 @@
   }
 
   async function loadVpn() {
+    tauriInvoke = getInvoke();
     var badge = $("vpn-badge");
     var info = $("vpn-info");
     if (!tauriInvoke) {
@@ -212,6 +228,7 @@
       render();
     });
     $("ip-check-btn").addEventListener("click", async function () {
+      tauriInvoke = getInvoke();
       if (!tauriInvoke) {
         window.open("https://www.whatismyip.com/", "_blank");
         return;
@@ -219,6 +236,7 @@
       try { await tauriInvoke("open_ip_check"); }
       catch (e) { window.alert("IP check kholne me masla aaya: " + e); }
     });
+    tauriInvoke = getInvoke();
     if (tauriInvoke) {
       tauriInvoke("get_profiles_dir").then(function (dir) {
         $("profiles-dir").textContent = "Profiles yahan save hote hain: " + dir;
