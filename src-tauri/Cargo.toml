@@ -1,6 +1,6 @@
 [package]
 name = "muse-multi-account-launcher"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lightweight launcher for multiple Muse accounts, one isolated WebView profile per account"
 authors = ["Junaid Nazeer"]
 edition = "2021"
